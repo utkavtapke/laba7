@@ -1,0 +1,63 @@
+sqlite> SELECT * FROM studenty;
+    1|Lebedev Artem|Matematika|1|4.2
+    2|Novikova Daria|Ekonomika|2|4.7
+    3|Kuznetsov Oleg|Informatika|3|3.9
+    4|Morozov Kirill|Fizika|1|4.5
+    5|Volkova Maria|Matematika|4|4.8
+    6|Sokolov Denis|Ekonomika|2|4.1
+    7|Popova Elena|Informatika|4|4.9
+    8|Kozlova Sofia|Informatika|2|4.4
+    9|Smirnova Anna|Matematika|3|4.6
+    10|Ivanov Petr|Informatika|3|3.8
+sqlite> SELECT fio, fakultet, sredniy_ball FROM studenty ORDER BY sredniy_ball DESC;
+    Popova Elena|Informatika|4.9
+    Volkova Maria|Matematika|4.8
+    Novikova Daria|Ekonomika|4.7
+    Smirnova Anna|Matematika|4.6
+    Morozov Kirill|Fizika|4.5
+    Kozlova Sofia|Informatika|4.4
+    Lebedev Artem|Matematika|4.2
+    Sokolov Denis|Ekonomika|4.1
+    Kuznetsov Oleg|Informatika|3.9
+    Ivanov Petr|Informatika|3.8
+sqlite> SELECT fio, kurs FROM studenty ORDER BY fio ASC;
+    Ivanov Petr|3
+    Kozlova Sofia|2
+    Kuznetsov Oleg|3
+    Lebedev Artem|1
+    Morozov Kirill|1
+    Novikova Daria|2
+    Popova Elena|4
+    Smirnova Anna|3
+    Sokolov Denis|2
+    Volkova Maria|4
+sqlite> SELECT fio, fakultet, kurs FROM studenty WHERE kurs = 3;
+    Kuznetsov Oleg|Informatika|3
+    Smirnova Anna|Matematika|3
+    Ivanov Petr|Informatika|3
+sqlite> SELECT fio, fakultet, sredniy_ball FROM studenty WHERE fakultet = 'Informatika' AND sredniy_ball >= 4.4;
+    Popova Elena|Informatika|4.9
+    Kozlova Sofia|Informatika|4.4
+sqlite> INSERT INTO studenty (id, fio, fakultet, kurs, sredniy_ball) VALUES (11, 'Orlov Ivan', 'Fizika', 2, 4.0);
+sqlite> UPDATE studenty SET fakultet = 'Informatika' WHERE id = 11;
+sqlite> SELECT * FROM studenty WHERE id = 11;
+    11|Orlov Ivan|Informatika|2|4.0
+sqlite> SELECT COUNT(DISTINCT fakultet) AS unique_fakultets FROM studenty;
+    4
+sqlite> SELECT DISTINCT fakultet FROM studenty;
+    Matematika
+    Ekonomika
+    Informatika
+    Fizika
+sqlite> SELECT COUNT(*) AS informatik_count FROM studenty WHERE fakultet = 'Informatika';
+    5
+sqlite> SELECT fakultet, COUNT(*) AS cnt FROM studenty GROUP BY fakultet;
+    Ekonomika|2
+    Fizika|1
+    Informatika|5
+    Matematika|3
+sqlite> SELECT COUNT(*) AS total_before FROM studenty;
+    11
+sqlite> DELETE FROM studenty WHERE id = 11;
+sqlite> SELECT COUNT(*) AS total_after FROM studenty;
+    10
